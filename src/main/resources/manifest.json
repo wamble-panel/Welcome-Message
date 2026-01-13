@@ -1,0 +1,22 @@
+{
+    "Group": "Serilum",
+    "Name": "WelcomeMessage",
+    "Version": "1.0",
+    "Description": "Sends players joining the server a configurable Message of the Day!",
+    "Authors": [
+        {
+            "Name": "Serilum"
+        }
+    ],
+    "Website": "https://serilum.com/",
+    "ServerVersion": "*",
+    "Dependencies": {
+        "Serilum:Hybrid": ">=1.1"
+    },
+    "OptionalDependencies": {
+        
+    },
+    "DisabledByDefault": false,
+    "Main": "com.natamus.welcomemessage.ModMain",
+    "IncludesAssetPack": true
+}
