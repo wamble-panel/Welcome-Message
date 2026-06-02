@@ -8,26 +8,26 @@ import com.natamus.welcomemessage.util.Util;
 
 import java.awt.*;
 
-public class RegisterPlayerEvents [1m{[0m
-        public static void [1;35minit[0m[1m([0mEventRegistry eventRegistry[1m)[0m [1m{[0m
-                [1;35meventRegistry.registerGlobal[0m[1m([0mPlayerReadyEvent.class, RegisterPlayerEvents::onPlayerReadyEvent[1m)[0m;
-        [1m}[0m
+public class RegisterPlayerEvents {
+        public static void init(EventRegistry eventRegistry) {
+                eventRegistry.registerGlobal(PlayerReadyEvent.class, RegisterPlayerEvents::onPlayerReadyEvent);
+        }
 
-        private static void [1;35monPlayerReadyEvent[0m[1m([0mPlayerReadyEvent e[1m)[0m [1m{[0m
-                Player player = [1;35me.getPlayer[0m[1m([0m[1m)[0m;
+        private static void onPlayerReadyEvent(PlayerReadyEvent e) {
+                Player player = e.getPlayer();
 
-                for [1m([0mint i = [1;36m1[0m; i <= [1;36m4[0m; i++[1m)[0m [1m{[0m
-                        String welcomeMessage = [1;35mUtil.getWelcomeMessage[0m[1m([0mi[1m)[0m;
-                        welcomeMessage = [1;35mwelcomeMessage.replace[0m[1m([0m[32m"%username%"[0m, [1;35mplayer.getDisplayName[0m[1m([0m[1m)[0m[1m)[0m;
+                for (int i = 1; i <= 4; i++) {
+                        String welcomeMessage = Util.getWelcomeMessage(i);
+                        welcomeMessage = welcomeMessage.replace("%username%", player.getDisplayName());
 
-                        if [1m([0m![1;35mwelcomeMessage.isEmpty[0m[1m([0m[1m)[0m[1m)[0m [1m{[0m
-                                Color messageColour = [1;35mUtil.getWelcomeMessageConfigColour[0m[1m([0mi[1m)[0m;
-                                if [1m([0mmessageColour == null[1m)[0m [1m{[0m
+                        if (!welcomeMessage.isEmpty()) {
+                                Color messageColour = Util.getWelcomeMessageConfigColour(i);
+                                if (messageColour == null) {
                                         continue;
-                                [1m}[0m
+                                }
 
-                                [1;35mplayer.sendMessage[0m[1m([0m[1;35mMessage.raw[0m[1m([0mwelcomeMessage[1m)[0m[1;35m.color[0m[1m([0mmessageColour[1m)[0m[1m)[0m;
-                        [1m}[0m
-                [1m}[0m
-        [1m}[0m
-[1m}[0m
+                                player.sendMessage(Message.raw(welcomeMessage).color(messageColour));
+                        }
+                }
+        }
+}

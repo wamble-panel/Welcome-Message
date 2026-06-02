@@ -10,28 +10,28 @@ import com.natamus.hybrid.functions.ConfigFunctions;
 
 import javax.annotation.Nonnull;
 
-public class ModMain extends JavaPlugin [1m{[0m
+public class ModMain extends JavaPlugin {
 
     private static ModMain INSTANCE;
 
-    public [1;35mModMain[0m[1m([0m@Nonnull JavaPluginInit init[1m)[0m [1m{[0m
-        [1;35msuper[0m[1m([0minit[1m)[0m;
+    public ModMain(@Nonnull JavaPluginInit init) {
+        super(init);
 
         INSTANCE = this;
 
-        ConfigHandler.config = [1;35mthis.withConfig[0m[1m([0m[1;35mConfigFunctions.getConfigName[0m[1m([0mReference.NAME[1m)[0m, new [1;35mConfigHandler[0m[1m([0m[1m)[0m[1;35m.getCodec[0m[1m([0m[1m)[0m[1m)[0m;
-    [1m}[0m
+        ConfigHandler.config = this.withConfig(ConfigFunctions.getConfigName(Reference.NAME), new ConfigHandler().getCodec());
+    }
 
     @Override
-    protected void [1;35msetup[0m[1m([0m[1m)[0m [1m{[0m
-        [1;35mConstants.LOGGER.atInfo[0m[1m([0m[1m)[0m[1;35m.log[0m[1m([0m[32m"Loading "[0m + Reference.NAME + [32m" version "[0m + Reference.VERSION + [32m"."[0m[1m)[0m;
+    protected void setup() {
+        Constants.LOGGER.atInfo().log("Loading " + Reference.NAME + " version " + Reference.VERSION + ".");
 
-        [1;35mConfigFunctions.processConfigSetup[0m[1m([0mthis, ConfigHandler.config[1m)[0m;
+        ConfigFunctions.processConfigSetup(this, ConfigHandler.config);
 
-        [1;35mRegisterPlayerEvents.init[0m[1m([0m[1;35mthis.getEventRegistry[0m[1m([0m[1m)[0m[1m)[0m;
-    [1m}[0m
+        RegisterPlayerEvents.init(this.getEventRegistry());
+    }
 
-    public static ModMain [1;35mgetInstance[0m[1m([0m[1m)[0m [1m{[0m
+    public static ModMain getInstance() {
         return INSTANCE;
-    [1m}[0m
-[1m}[0m
+    }
+}
